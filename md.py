@@ -5,7 +5,6 @@ from models import OOP
 config = OOP()
 by_label = {}
 
-# 1. Đọc dữ liệu từ cleaned_data.csv và gom theo từng nhãn
 with open(config.clean_csv, "r", encoding="utf-8", newline="") as f:
     reader = csv.DictReader(f)
     for row in reader:
@@ -16,10 +15,8 @@ with open(config.clean_csv, "r", encoding="utf-8", newline="") as f:
         by_label[label].append(values)
 
 total_flows = sum(len(rows) for rows in by_label.values())
-# Sắp xếp các nhãn theo số lượng giảm dần
 sorted_labels = sorted(by_label.items(), key=lambda item: len(item[1]), reverse=True)
 
-# Tách nhóm Benign và nhóm Attack
 benign_matrix = np.array(by_label.get("benign", []))
 attack_rows = []
 for label, rows in sorted_labels:
@@ -31,7 +28,7 @@ def build_stats_table(matrix):
     n = matrix.shape[0]
     means = np.mean(matrix, axis=0)
     medians = np.median(matrix, axis=0)
-    stds = np.std(matrix, axis=0)  # Population SD (mặc định của NumPy)
+    stds = np.std(matrix, axis=0)
     mins = np.min(matrix, axis=0)
     p25 = np.percentile(matrix, 25, axis=0)
     p75 = np.percentile(matrix, 75, axis=0)
@@ -49,7 +46,6 @@ def build_stats_table(matrix):
         )
     return "\n".join(table_lines)
 
-# 2. Lắp ráp nội dung Markdown
 lines = [
     "# Network Intrusion Flow Dashboard",
     "",
@@ -86,7 +82,6 @@ lines.extend([
     "| :--- | :--- | ---: | ---: | ---: |"
 ])
 
-# Lấy 2 loại tấn công có số lượng lớn nhất (bỏ qua benign)
 top_attacks = [item for item in sorted_labels if item[0] != "benign"][:2]
 for label, rows in top_attacks:
     mat = np.array(rows)
@@ -101,8 +96,5 @@ lines.extend([
     f"The table and plot compare observed distributions for {top_attacks[0][0]} and {top_attacks[1][0]}. Differences are descriptive and do not imply causal relationships."
 ])
 
-# 3. Xuất ra file output/dashboard.md
 with open("output/dashboard.md", "w", encoding="utf-8") as f:
     f.write("\n".join(lines))
-
-print("Đã xuất xong output/dashboard.md!")
