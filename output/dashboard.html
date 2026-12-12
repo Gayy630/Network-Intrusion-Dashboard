@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Network Flow Security Overview</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+  .hero { background: #0d212d; color: #fff; padding: 36px 48px; }
+  .wrap { max-width: 1200px; margin: auto; padding: 28px 48px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; }
+  .kpi { font-size: 28px; font-weight: 700; margin: 6px 0; }
+  .alert { background: #fdf6e7; border-left: 4px solid #b45309; padding: 14px 18px; margin: 22px 0; border-radius: 6px; color: #78350f; }
+  .card img { width: 100%; border-radius: 6px; cursor: zoom-in; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  dialog { border: none; padding: 0; background: transparent; max-width: 92vw; margin: auto; }
+  dialog::backdrop { background: rgba(15, 23, 42, .85); }
+  dialog img { width: 100%; border-radius: 8px; display: block; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Network Flow Security Overview</h1>
+    <p>Descriptive summary of labeled CIC-IDS2017 network-flow records.</p>
+  </div>
+  <div class="wrap">
+    <div class="grid4">
+      <div class="card"><div>Clean flows</div><div class="kpi">2,827,876</div><div>Out of 2,830,743 raw</div></div>
+      <div class="card"><div>Benign flows</div><div class="kpi">2,271,320</div><div>80.3% of clean</div></div>
+      <div class="card"><div>Attack flows</div><div class="kpi">556,556</div><div>19.7% of clean</div></div>
+      <div class="card"><div>Rows excluded</div><div class="kpi">2,867</div><div>NaN / Infinity values</div></div>
+    </div>
+    <div class="alert"><b>Data quality:</b> 5,734 anomaly cells (1,358 NaN, 4,376 Infinity). See <code>data_quality_anomalies.csv</code>.</div>
+    <h2>Charts <small style="font-weight:400;color:#64748b">(click to zoom)</small></h2>
+    <div class="grid2"><div class="card"><h3>Traffic by label</h3><img src="1_label_distribution.png" onclick="z.src=this.src;d.showModal()"></div><div class="card"><h3>Benign vs Attack</h3><img src="2_mean_comparison.png" onclick="z.src=this.src;d.showModal()"></div><div class="card"><h3>Attack categories</h3><img src="3_all_attacks.png" onclick="z.src=this.src;d.showModal()"></div><div class="card"><h3>Data quality</h3><img src="4_data_quality.png" onclick="z.src=this.src;d.showModal()"></div></div>
+    <h2>Traffic Summary</h2>
+    <div class="card"><table><tr><th>Label</th><th>Flows</th><th>Share</th></tr><tr><td>benign</td><td>2,271,320</td><td>80.32%</td></tr><tr><td>dos hulk</td><td>230,124</td><td>8.14%</td></tr><tr><td>portscan</td><td>158,804</td><td>5.62%</td></tr><tr><td>ddos</td><td>128,025</td><td>4.53%</td></tr><tr><td>dos goldeneye</td><td>10,293</td><td>0.36%</td></tr><tr><td>ftp-patator</td><td>7,935</td><td>0.28%</td></tr><tr><td>ssh-patator</td><td>5,897</td><td>0.21%</td></tr><tr><td>dos slowloris</td><td>5,796</td><td>0.20%</td></tr><tr><td>dos slowhttptest</td><td>5,499</td><td>0.19%</td></tr><tr><td>bot</td><td>1,956</td><td>0.07%</td></tr><tr><td>web attack   brute force</td><td>1,507</td><td>0.05%</td></tr><tr><td>web attack   xss</td><td>652</td><td>0.02%</td></tr><tr><td>infiltration</td><td>36</td><td>0.00%</td></tr><tr><td>web attack   sql injection</td><td>21</td><td>0.00%</td></tr><tr><td>heartbleed</td><td>11</td><td>0.00%</td></tr></table></div>
+  </div>
+  <dialog id="d" onclick="this.close()"><img id="z"></dialog>
+</body>
+</html>
